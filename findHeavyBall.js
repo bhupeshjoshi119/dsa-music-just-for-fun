@@ -50,3 +50,19 @@ const balls = [10, 10, 10, 10, 10, 10, 10, 11, 10];
 const heavyBallIndex = findHeavyBall(balls);
 
 console.log(`Heavy ball found at index: ${heavyBallIndex}`);
+
+function findHeavyBallBruteForce(balls) {
+    let heavyIndex = 0;
+
+    for (let i = 1; i < balls.length; i++) {
+        if (balls[i] > balls[heavyIndex]) {
+            heavyIndex = i;
+        }
+    }
+
+    return heavyIndex;
+}
+
+const balls = [10, 10, 10, 10, 10, 10, 10, 11, 10];
+
+console.log(findHeavyBallBruteForce(balls));
